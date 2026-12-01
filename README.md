@@ -38,7 +38,7 @@ python3 build.py
 ## Visual direction (v2)
 
 - **Palette "Evergreen & Signal":** evergreen ink `#0A1814`, forest `#0D241D`, moss `#2F6A52`, mint mist `#EEF5F0`, warm paper `#F7F6F1`, with signal chartreuse `#C8F25A` reserved for actions.
-- **Type:** Inter Tight for headlines and UI, Instrument Serif italic for accent words (Google Fonts).
+- **Type:** Inter Tight throughout (Google Fonts); accent words are set apart by colour, not a second typeface.
 - **Signature motif:** topographic contour lines (`src/assets/img/topo-*.svg`), soft drifting light and a fine film grain.
 - **Motion:** slow crossfading hero slideshow with Ken Burns zoom, blur-up reveals, scroll-lit statement, sticky data center story, gentle parallax, count-up stats and page transitions. All motion is switched off for visitors who prefer reduced motion.
 - **Photography:** free-to-use images from Unsplash (Unsplash License), stored locally in `src/assets/img`. Replace with Blackforest Supply's own project photography where available.
