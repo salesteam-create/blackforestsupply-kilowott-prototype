@@ -806,33 +806,7 @@ body.nav-open .proto,body.nav-open .mobile-cta{display:none}
 .why-light .reason h3{color:var(--text)}
 .why-light .reason p{color:var(--muted)}
 
-/* =========================================================
-   Brand fonts (current Blackforest Supply branding):
-   Cormorant Garamond for headings and accents, DM Sans for body/UI
-   ========================================================= */
-:root{
-  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-}
-h1,h2,h3,h4{font-weight:600;letter-spacing:-.012em;line-height:1.04}
-h1{font-size:clamp(2.9rem,7.4vw,6.8rem)}
-h2{font-size:clamp(2.3rem,4.9vw,4.3rem)}
-h3{font-size:clamp(1.45rem,2.1vw,1.8rem);line-height:1.12}
-h1 em,h2 em,h3 em,.serif{font-weight:500;letter-spacing:-.005em}
-.hero h1{font-size:clamp(3rem,6.6vw,6.2rem)}
-.page-in h1{font-size:clamp(2.7rem,6vw,5.4rem)}
-.prod-copy h1{font-size:clamp(2.7rem,5.8vw,5.2rem)}
-.quote-frame h1{font-size:clamp(2.6rem,5.4vw,4.8rem)}
-.statement-text{font-weight:600;letter-spacing:-.01em;font-size:clamp(2.2rem,5.2vw,4.6rem);line-height:1.06}
-.stat b,.metrics b,.outcomes b,.fact b,.story-media .glass b{font-weight:600;letter-spacing:-.01em}
-.cta-side .phone,.dcx-panel h3,.fam-row b,.pcard h3,.tile h3,.case-panel h3,.story-step h3{letter-spacing:-.01em;font-weight:600}
-.dcx-panel h3{font-size:clamp(1.9rem,3vw,2.6rem)}
-.fam-row b{font-size:clamp(1.45rem,2.3vw,1.9rem)}
-.brand span{font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:.01em}
-.menu strong,.faq summary,td b,.chip,.hq-info b,.dcx-chip b,legend,.success h2{font-family:var(--sans)}
-.faq summary{font-weight:600;letter-spacing:-.005em}
-.q blockquote,.aside-quote,.pull blockquote,.mission{font-weight:500}
+/* Fonts: Inter Tight (headings, body, UI) + Instrument Serif italic accents, defined in :root at the top */
 
 /* Products dropdown: three categories in one column */
 .menu.menu-3{grid-template-columns:1fr;width:min(380px,90vw)}
