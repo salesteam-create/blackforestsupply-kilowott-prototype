@@ -212,8 +212,9 @@ p{margin:0 0 1em}
 .marquee{overflow:hidden;padding:26px 0;border-bottom:1px solid var(--line);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marquee-track{display:flex;width:max-content;animation:marquee 60s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
-.marquee-item{display:flex;align-items:center;gap:14px;padding:0 34px;font:500 1.15rem/1 var(--display);letter-spacing:-.02em;color:#6d7d76;white-space:nowrap}
-.marquee-item .logo{width:38px;height:38px;border-radius:10px;border:1px dashed #b7c3bc;display:inline-flex;align-items:center;justify-content:center;font-size:.6rem;letter-spacing:.06em;color:#8a9892}
+.marquee-item{display:flex;align-items:center;gap:14px;padding:0 34px;font:500 1.15rem/1 var(--display);letter-spacing:-.02em;color:#3f544b;white-space:nowrap}
+.marquee-item .mk{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,var(--pine),var(--ever));display:inline-flex;align-items:center;justify-content:center;color:var(--signal);box-shadow:0 6px 14px -6px rgba(13,36,29,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.marquee-item .mk .icon{width:21px;height:21px;stroke-width:1.5}
 .marquee-item .sep{width:6px;height:6px;border-radius:50%;background:var(--sage)}
 .marquee-label{display:flex;justify-content:center;margin-bottom:14px}
 
@@ -225,8 +226,8 @@ p{margin:0 0 1em}
 .head .lead{margin:0}
 
 /* Statement with scroll-lit words */
-.statement{position:relative;overflow:hidden;background:var(--mist)}
-.statement .topo{opacity:.9}
+.statement{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(55% 70% at 88% 12%,rgba(200,242,90,.14),transparent 70%),radial-gradient(60% 80% at 5% 100%,rgba(143,184,161,.22),transparent 70%),linear-gradient(180deg,#f2f6f2 0%,var(--mist) 100%)}
+.statement .glow{z-index:-1}
 .statement .wrap{position:relative}
 .statement-text{font:500 clamp(1.7rem,3.6vw,3.25rem)/1.18 var(--display);letter-spacing:-.035em;max-width:24ch;color:var(--text);margin:0}
 .statement-text .sw{opacity:.18;transition:opacity .9s ease}
