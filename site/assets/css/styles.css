@@ -854,3 +854,4 @@ h1 em,h2 em,h3 em,.serif,.statement-text em{font-family:var(--display);font-styl
 .q blockquote,.aside-quote,.pull blockquote,.mission{font-family:var(--sans);font-style:normal;font-weight:500;letter-spacing:-.015em}
 .q blockquote{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.45}
 .aside-quote,.mission{font-size:1.1rem;line-height:1.5}
+h1 em,h2 em,h3 em,.serif,.statement-text em{font-style:italic}
