@@ -11,181 +11,155 @@
 {{HEADER}}
 
 <main id="main">
-  <section class="prod-hero" aria-labelledby="q-h1" style="border-bottom:0">
-    <div class="wrap" style="display:block;padding-bottom:8px">
-      <nav class="crumbs light-crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Request a Quote</li></ol></nav>
-      <span class="eyebrow">Request a Quote</span>
-      <h1 id="q-h1" style="max-width:18ch">Get pricing and lead times <em>within one business day.</em></h1>
-      <p class="lead">Four short steps. The more detail you share, the more accurate your quote. Prefer to talk? Call <a href="tel:+16145550142" style="color:var(--ink);font-weight:600">(614) 555-0142</a>.</p>
+  <section class="quote-hero" aria-labelledby="q-h1">
+    <div class="quote-frame on-img">
+      <div class="bg"><img src="assets/img/plans.webp" alt=""></div>
+      <div class="topo"></div>
+      <div class="wrap" style="padding:0;max-width:none">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Request a Quote</li></ol></nav>
+        <span class="tag" data-reveal>Request a Quote</span>
+        <h1 id="q-h1" class="split">Pricing and lead times <em>within one business day.</em></h1>
+        <p class="lead" data-reveal style="--d:4">Four short steps. The more you share, the sharper your quote. Prefer to talk? Call <a href="tel:+16145550142">(614) 555-0142</a>.</p>
+      </div>
     </div>
   </section>
 
-  <div class="cream">
-    <div class="wrap quote-layout">
-      <div class="form-card">
-        <ol class="progress" aria-label="Form progress">
-          <li class="current"><span>Step 1 &middot; </span>Project</li>
-          <li><span>Step 2 &middot; </span>Products</li>
-          <li><span>Step 3 &middot; </span>Timing</li>
-          <li><span>Step 4 &middot; </span>Contact</li>
+  <div class="wrap quote-layout">
+    <div class="form-card">
+      <ol class="progress" aria-label="Form progress">
+        <li class="current"><span>Step 1 &middot; </span>Project</li>
+        <li><span>Step 2 &middot; </span>Products</li>
+        <li><span>Step 3 &middot; </span>Timing</li>
+        <li><span>Step 4 &middot; </span>Contact</li>
+      </ol>
+
+      <form id="quote-form" novalidate>
+        <fieldset class="step-panel">
+          <legend>Tell us about the project</legend>
+          <p class="legend-sub">This routes you to the right technical rep.</p>
+          <div class="field" data-required-group="project_type">
+            <span class="label" id="pt-label">Project type <span class="req">*</span></span>
+            <div class="options" role="radiogroup" aria-labelledby="pt-label">
+              <label class="opt"><input type="radio" name="project_type" value="data-center"><span><svg class="icon"><use href="#i-server"/></svg>Data center: new build</span></label>
+              <label class="opt"><input type="radio" name="project_type" value="data-center-retrofit"><span><svg class="icon"><use href="#i-refresh"/></svg>Data center: retrofit or expansion</span></label>
+              <label class="opt"><input type="radio" name="project_type" value="healthcare"><span><svg class="icon"><use href="#i-hospital"/></svg>Healthcare</span></label>
+              <label class="opt"><input type="radio" name="project_type" value="industrial"><span><svg class="icon"><use href="#i-factory"/></svg>Industrial</span></label>
+              <label class="opt"><input type="radio" name="project_type" value="commercial"><span><svg class="icon"><use href="#i-building"/></svg>Commercial / institutional</span></label>
+              <label class="opt"><input type="radio" name="project_type" value="other"><span><svg class="icon"><use href="#i-grid"/></svg>Other</span></label>
+            </div>
+            <span class="err">Please choose a project type.</span>
+          </div>
+          <div class="field" data-required-group="role">
+            <span class="label" id="role-label">Your role <span class="req">*</span></span>
+            <div class="options" role="radiogroup" aria-labelledby="role-label">
+              <label class="opt small"><input type="radio" name="role" value="gc"><span>General contractor</span></label>
+              <label class="opt small"><input type="radio" name="role" value="sub"><span>Subcontractor / installer</span></label>
+              <label class="opt small"><input type="radio" name="role" value="owner"><span>Owner / facility team</span></label>
+              <label class="opt small"><input type="radio" name="role" value="architect"><span>Architect / engineer</span></label>
+            </div>
+            <span class="err">Please choose your role.</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="step-panel" hidden>
+          <legend>What do you need?</legend>
+          <p class="legend-sub">Select all that apply. Not sure? Pick "Not sure yet" and attach drawings in step 3.</p>
+          <div class="field" data-required-group="products">
+            <span class="label" id="pr-label">Products and services <span class="req">*</span></span>
+            <div class="options" role="group" aria-labelledby="pr-label">
+              <label class="opt small"><input type="checkbox" name="products" value="air-barriers"><span>Air &amp; water barriers</span></label>
+              <label class="opt small"><input type="checkbox" name="products" value="facade"><span>Façade &amp; exterior systems</span></label>
+              <label class="opt small"><input type="checkbox" name="products" value="joints"><span>Expansion joints &amp; flashing</span></label>
+              <label class="opt small"><input type="checkbox" name="products" value="louvers"><span>Louvers &amp; ventilation</span></label>
+              <label class="opt small"><input type="checkbox" name="products" value="doors"><span>Overhead doors &amp; entrances</span></label>
+              <label class="opt small"><input type="checkbox" name="products" value="flooring"><span>Access flooring</span></label>
+              <label class="opt small"><input type="checkbox" name="products" value="interiors"><span>Interior finishes</span></label>
+              <label class="opt small"><input type="checkbox" name="products" value="jobsite"><span>Jobsite equipment &amp; facilities</span></label>
+              <label class="opt small"><input type="checkbox" name="products" value="prefab"><span>Prefab &amp; modular</span></label>
+              <label class="opt small"><input type="checkbox" name="products" value="unsure"><span>Not sure yet</span></label>
+            </div>
+            <span class="err">Please choose at least one option.</span>
+          </div>
+          <div class="field">
+            <label for="details">Scope details <span class="hint">(optional: spec sections, quantities, brands)</span></label>
+            <textarea class="input" id="details" name="details" placeholder="e.g. 07 27 00 fluid-applied air barrier, approx. 40,000 sq ft, basis of design specified"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="step-panel" hidden>
+          <legend>Where and when?</legend>
+          <p class="legend-sub">Timing lets us flag long-lead items early.</p>
+          <div class="grid-2">
+            <div class="field"><label for="city">Project city <span class="req">*</span></label><input class="input" id="city" name="city" required placeholder="e.g. New Albany"><span class="err">Please enter the project city.</span></div>
+            <div class="field"><label for="state">State <span class="req">*</span></label><select class="input" id="state" name="state" required><option value="">Select state</option><option>Ohio</option><option>Indiana</option><option>Kentucky</option><option>Michigan</option><option>Pennsylvania</option><option>West Virginia</option><option>Other</option></select><span class="err">Please choose a state.</span></div>
+            <div class="field"><label for="stage">Project stage <span class="req">*</span></label><select class="input" id="stage" name="stage" required><option value="">Select stage</option><option>Design / pre-construction</option><option>Bidding</option><option>Awarded</option><option>In construction</option><option>Operating facility (Day 2)</option></select><span class="err">Please choose a project stage.</span></div>
+            <div class="field"><label for="need_by">Needed on site by <span class="req">*</span></label><select class="input" id="need_by" name="need_by" required><option value="">Select timeframe</option><option>Urgent: within 2 weeks</option><option>2 to 6 weeks</option><option>6 to 12 weeks</option><option>3 months or more</option><option>Not sure yet</option></select><span class="err">Please choose a timeframe.</span></div>
+          </div>
+          <div class="field">
+            <span class="label">Drawings or specs <span class="hint">(optional, up to 50 MB)</span></span>
+            <label class="drop" for="drawings">
+              <svg class="icon"><use href="#i-upload"/></svg>
+              <b>Drop files here or click to upload</b>
+              <small>PDF, DWG, ZIP, XLSX</small>
+              <input type="file" id="drawings" name="drawings" multiple accept=".pdf,.dwg,.zip,.xlsx,.xls,.doc,.docx">
+            </label>
+            <div class="file-list" aria-live="polite"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="step-panel" hidden>
+          <legend>Where should we send your quote?</legend>
+          <p class="legend-sub">A technical rep will reply within one business day.</p>
+          <div class="grid-2">
+            <div class="field"><label for="first_name">First name <span class="req">*</span></label><input class="input" id="first_name" name="first_name" autocomplete="given-name" required><span class="err">Please enter your first name.</span></div>
+            <div class="field"><label for="last_name">Last name <span class="req">*</span></label><input class="input" id="last_name" name="last_name" autocomplete="family-name" required><span class="err">Please enter your last name.</span></div>
+            <div class="field"><label for="company">Company <span class="req">*</span></label><input class="input" id="company" name="company" autocomplete="organization" required><span class="err">Please enter your company.</span></div>
+            <div class="field"><label for="email">Work email <span class="req">*</span></label><input class="input" id="email" name="email" type="email" autocomplete="email" required><span class="err">Please enter a valid email.</span></div>
+            <div class="field"><label for="phone">Phone <span class="hint">(optional)</span></label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="contact_pref">Best way to reach you</label><select class="input" id="contact_pref" name="contact_pref"><option>Email</option><option>Phone</option><option>Either</option></select></div>
+          </div>
+          <p class="secure"><svg class="icon"><use href="#i-lock"/></svg>Your drawings and details are only shared with our technical team.</p>
+        </fieldset>
+
+        <div class="form-nav">
+          <button type="button" class="btn btn-line" data-back><svg class="icon"><use href="#i-back"/></svg> Back</button>
+          <button type="button" class="btn btn-ink" data-next>Continue <span class="ic"><svg class="icon"><use href="#i-arrow"/></svg></span></button>
+          <button type="submit" class="btn btn-signal" data-submit hidden>Send Quote Request <span class="ic"><svg class="icon"><use href="#i-ur"/></svg></span></button>
+        </div>
+      </form>
+
+      <div class="success" id="quote-success" hidden tabindex="-1">
+        <div class="tick"><svg class="icon"><use href="#i-check"/></svg></div>
+        <h2>Thank you<span data-name></span>. <em>We're on it.</em></h2>
+        <p>Your request is with our technical team. Expect pricing and lead times within one business day. For urgent live-site work, call (614) 555-0142.</p>
+        <div class="btn-row" style="justify-content:center">
+          <a class="btn btn-ink" href="air-water-barriers.html#downloads">Browse Spec Sheets <span class="ic"><svg class="icon"><use href="#i-ur"/></svg></span></a>
+          <a class="btn btn-line" href="index.html">Back to Home</a>
+        </div>
+        <p style="font-size:.8rem;margin-top:20px">Prototype: no data is sent or stored.</p>
+      </div>
+    </div>
+
+    <aside>
+      <div class="aside-card">
+        <div class="topo"></div>
+        <h2>What happens next</h2>
+        <ol class="next-steps">
+          <li><div><b>A technical rep reviews your request</b>Not a call center. Someone who knows the systems.</div></li>
+          <li><div><b>Pricing and lead times in one business day</b>Long-lead risks flagged up front.</div></li>
+          <li><div><b>Submittals when you're ready</b>Complete packages, typically within 48 hours.</div></li>
         </ol>
-
-        <form id="quote-form" novalidate>
-          <!-- STEP 1 -->
-          <fieldset class="step-panel">
-            <legend>Tell us about the project</legend>
-            <p class="legend-sub">This helps us route you to the right technical rep.</p>
-            <div class="field" data-required-group="project_type">
-              <span class="label" id="pt-label">Project type <span class="req">*</span></span>
-              <div class="options" role="radiogroup" aria-labelledby="pt-label">
-                <label class="opt"><input type="radio" name="project_type" value="data-center"><span><svg class="icon"><use href="#i-server"/></svg>Data center: new build</span></label>
-                <label class="opt"><input type="radio" name="project_type" value="data-center-retrofit"><span><svg class="icon"><use href="#i-refresh"/></svg>Data center: retrofit or expansion</span></label>
-                <label class="opt"><input type="radio" name="project_type" value="healthcare"><span><svg class="icon"><use href="#i-hospital"/></svg>Healthcare</span></label>
-                <label class="opt"><input type="radio" name="project_type" value="industrial"><span><svg class="icon"><use href="#i-factory"/></svg>Industrial</span></label>
-                <label class="opt"><input type="radio" name="project_type" value="commercial"><span><svg class="icon"><use href="#i-building"/></svg>Commercial / institutional</span></label>
-                <label class="opt"><input type="radio" name="project_type" value="other"><span><svg class="icon"><use href="#i-grid"/></svg>Other</span></label>
-              </div>
-              <span class="err">Please choose a project type.</span>
-            </div>
-            <div class="field" data-required-group="role">
-              <span class="label" id="role-label">Your role <span class="req">*</span></span>
-              <div class="options" role="radiogroup" aria-labelledby="role-label">
-                <label class="opt small"><input type="radio" name="role" value="gc"><span>General contractor</span></label>
-                <label class="opt small"><input type="radio" name="role" value="sub"><span>Subcontractor / installer</span></label>
-                <label class="opt small"><input type="radio" name="role" value="owner"><span>Owner / facility team</span></label>
-                <label class="opt small"><input type="radio" name="role" value="architect"><span>Architect / engineer</span></label>
-              </div>
-              <span class="err">Please choose your role.</span>
-            </div>
-          </fieldset>
-
-          <!-- STEP 2 -->
-          <fieldset class="step-panel" hidden>
-            <legend>What do you need?</legend>
-            <p class="legend-sub">Select all that apply. Not sure? Choose "Not sure yet" and attach drawings in step 3.</p>
-            <div class="field" data-required-group="products">
-              <span class="label" id="pr-label">Products and services <span class="req">*</span></span>
-              <div class="options" role="group" aria-labelledby="pr-label">
-                <label class="opt small"><input type="checkbox" name="products" value="air-barriers"><span>Air &amp; water barriers</span></label>
-                <label class="opt small"><input type="checkbox" name="products" value="facade"><span>Façade &amp; exterior systems</span></label>
-                <label class="opt small"><input type="checkbox" name="products" value="joints"><span>Expansion joints &amp; flashing</span></label>
-                <label class="opt small"><input type="checkbox" name="products" value="louvers"><span>Louvers &amp; ventilation</span></label>
-                <label class="opt small"><input type="checkbox" name="products" value="doors"><span>Overhead doors &amp; entrances</span></label>
-                <label class="opt small"><input type="checkbox" name="products" value="flooring"><span>Access flooring</span></label>
-                <label class="opt small"><input type="checkbox" name="products" value="interiors"><span>Interior finishes</span></label>
-                <label class="opt small"><input type="checkbox" name="products" value="jobsite"><span>Jobsite equipment &amp; facilities</span></label>
-                <label class="opt small"><input type="checkbox" name="products" value="prefab"><span>Prefab &amp; modular</span></label>
-                <label class="opt small"><input type="checkbox" name="products" value="unsure"><span>Not sure yet</span></label>
-              </div>
-              <span class="err">Please choose at least one option.</span>
-            </div>
-            <div class="field">
-              <label for="details">Scope details <span class="hint">(optional: spec sections, quantities, brands)</span></label>
-              <textarea class="input" id="details" name="details" placeholder="e.g. 07 27 00 fluid-applied air barrier, approx. 40,000 sq ft, basis of design specified"></textarea>
-            </div>
-          </fieldset>
-
-          <!-- STEP 3 -->
-          <fieldset class="step-panel" hidden>
-            <legend>Where and when?</legend>
-            <p class="legend-sub">Timing lets us flag long-lead items early.</p>
-            <div class="grid-2">
-              <div class="field">
-                <label for="city">Project city <span class="req">*</span></label>
-                <input class="input" id="city" name="city" required placeholder="e.g. New Albany">
-                <span class="err">Please enter the project city.</span>
-              </div>
-              <div class="field">
-                <label for="state">State <span class="req">*</span></label>
-                <select class="input" id="state" name="state" required>
-                  <option value="">Select state</option>
-                  <option>Ohio</option><option>Indiana</option><option>Kentucky</option><option>Michigan</option><option>Pennsylvania</option><option>West Virginia</option><option>Other</option>
-                </select>
-                <span class="err">Please choose a state.</span>
-              </div>
-              <div class="field">
-                <label for="stage">Project stage <span class="req">*</span></label>
-                <select class="input" id="stage" name="stage" required>
-                  <option value="">Select stage</option>
-                  <option>Design / pre-construction</option><option>Bidding</option><option>Awarded</option><option>In construction</option><option>Operating facility (Day 2)</option>
-                </select>
-                <span class="err">Please choose a project stage.</span>
-              </div>
-              <div class="field">
-                <label for="need_by">Needed on site by <span class="req">*</span></label>
-                <select class="input" id="need_by" name="need_by" required>
-                  <option value="">Select timeframe</option>
-                  <option>Urgent: within 2 weeks</option><option>2 to 6 weeks</option><option>6 to 12 weeks</option><option>3 months or more</option><option>Not sure yet</option>
-                </select>
-                <span class="err">Please choose a timeframe.</span>
-              </div>
-            </div>
-            <div class="field">
-              <span class="label">Drawings or specs <span class="hint">(optional, up to 50 MB)</span></span>
-              <label class="drop" for="drawings">
-                <svg class="icon"><use href="#i-upload"/></svg>
-                <b>Drop files here or click to upload</b>
-                <small>PDF, DWG, ZIP, XLSX</small>
-                <input type="file" id="drawings" name="drawings" multiple accept=".pdf,.dwg,.zip,.xlsx,.xls,.doc,.docx">
-              </label>
-              <div class="file-list" aria-live="polite"></div>
-            </div>
-          </fieldset>
-
-          <!-- STEP 4 -->
-          <fieldset class="step-panel" hidden>
-            <legend>Where should we send your quote?</legend>
-            <p class="legend-sub">A technical rep will reply within one business day.</p>
-            <div class="grid-2">
-              <div class="field"><label for="first_name">First name <span class="req">*</span></label><input class="input" id="first_name" name="first_name" autocomplete="given-name" required><span class="err">Please enter your first name.</span></div>
-              <div class="field"><label for="last_name">Last name <span class="req">*</span></label><input class="input" id="last_name" name="last_name" autocomplete="family-name" required><span class="err">Please enter your last name.</span></div>
-              <div class="field"><label for="company">Company <span class="req">*</span></label><input class="input" id="company" name="company" autocomplete="organization" required><span class="err">Please enter your company.</span></div>
-              <div class="field"><label for="email">Work email <span class="req">*</span></label><input class="input" id="email" name="email" type="email" autocomplete="email" required><span class="err">Please enter a valid email.</span></div>
-              <div class="field"><label for="phone">Phone <span class="hint">(optional)</span></label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel"></div>
-              <div class="field"><label for="contact_pref">Best way to reach you</label><select class="input" id="contact_pref" name="contact_pref"><option>Email</option><option>Phone</option><option>Either</option></select></div>
-            </div>
-            <p class="secure"><svg class="icon"><use href="#i-lock"/></svg>Your drawings and details are only shared with our technical team.</p>
-          </fieldset>
-
-          <div class="form-nav">
-            <button type="button" class="btn btn-line" data-back><svg class="icon"><use href="#i-back"/></svg> Back</button>
-            <button type="button" class="btn btn-ink" data-next>Continue <svg class="icon"><use href="#i-arrow"/></svg></button>
-            <button type="submit" class="btn btn-gold" data-submit hidden>Send Quote Request <svg class="icon"><use href="#i-arrow"/></svg></button>
-          </div>
-        </form>
-
-        <div class="success" id="quote-success" hidden tabindex="-1">
-          <div class="tick"><svg class="icon"><use href="#i-check"/></svg></div>
-          <h2>Thank you<span data-name></span>. <em>We're on it.</em></h2>
-          <p>Your request is with our technical team. Expect pricing and lead times within one business day. For urgent live-site work, call <a href="tel:+16145550142">(614) 555-0142</a>.</p>
-          <div class="btn-row" style="justify-content:center">
-            <a class="btn btn-ink" href="air-water-barriers.html#downloads">Browse Spec Sheets</a>
-            <a class="btn btn-line" href="index.html">Back to Home</a>
-          </div>
-          <p style="font-size:.8rem;margin-top:20px">Prototype: no data is sent or stored.</p>
+        <div class="direct">
+          <a href="tel:+16145550142"><svg class="icon"><use href="#i-phone"/></svg>(614) 555-0142</a>
+          <a href="mailto:quotes@thebfsupply.com"><svg class="icon"><use href="#i-mail"/></svg>quotes@thebfsupply.com</a>
+          <span><svg class="icon"><use href="#i-clock"/></svg>Mon to Fri, 7:00am to 5:00pm ET</span>
         </div>
       </div>
-
-      <aside>
-        <div class="aside-card">
-          <h2>What happens next</h2>
-          <ol class="next-steps">
-            <li><div><b>A technical rep reviews your request</b>Not a call center. Someone who knows the systems.</div></li>
-            <li><div><b>Pricing and lead times in one business day</b>Long-lead risks are flagged up front.</div></li>
-            <li><div><b>Submittals when you're ready</b>Complete packages, typically within 48 hours.</div></li>
-          </ol>
-          <div class="direct">
-            <a href="tel:+16145550142"><svg class="icon"><use href="#i-phone"/></svg>(614) 555-0142</a>
-            <a href="mailto:quotes@thebfsupply.com"><svg class="icon"><use href="#i-mail"/></svg>quotes@thebfsupply.com</a>
-            <span style="display:flex;gap:10px;color:var(--on-dark-muted)"><svg class="icon"><use href="#i-clock"/></svg>Mon to Fri, 7:00am to 5:00pm ET</span>
-          </div>
-        </div>
-        <figure class="aside-quote" style="margin:20px 0 0">
-          &ldquo;They had our air barrier on site two weeks before the national distributor could even confirm an order.&rdquo;
-          <footer><span>Senior Project Manager, General Contractor</span><span class="sample">Sample</span></footer>
-        </figure>
-      </aside>
-    </div>
+      <figure class="aside-quote">
+        &ldquo;They had our air barrier on site two weeks before the national distributor could even confirm an order.&rdquo;
+        <footer><span>Senior Project Manager, General Contractor</span><span class="sample">Sample</span></footer>
+      </figure>
+    </aside>
   </div>
 </main>
 
