@@ -76,8 +76,7 @@
 <header class="site-header">
   <div class="nav-shell">
     <a class="brand" href="index.html" aria-label="Blackforest Supply home">
-      <img src="assets/img/bf-mark-white.png" alt="" width="40" height="27">
-      <span>Blackforest <b>Supply</b></span>
+      <img class="brand-mark" src="assets/img/bf-mark-white.png" alt="" width="40" height="27"><img class="brand-word" src="assets/img/bf-logo-horizontal-white.png" alt="Blackforest Supply" width="465" height="47">
     </a>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
@@ -89,6 +88,16 @@
             <a href="roof-attachments-snow-retention.html" data-page="roof-attachments-snow-retention"><img src="assets/img/roof-snow.webp" alt="" loading="lazy"><span><strong>Roof Attachments &amp; Snow Retention</strong><small>S-5!</small></span></a>
           </div>
         </li>
+        <li class="has-menu">
+          <button class="nav-link" aria-expanded="false" aria-controls="m-solutions">Solutions <svg class="icon"><use href="#i-chev"/></svg></button>
+          <div class="menu" id="m-solutions">
+            <a href="index.html#products"><img src="assets/img/pillar-facade.webp" alt="" loading="lazy"><span><strong>Specialty Building Systems</strong><small>Roofing, wall and attachment systems</small></span></a>
+            <a href="#" data-proto="Operational Construction Support"><img src="assets/img/pillar-ops.webp" alt="" loading="lazy"><span><strong>Operational Support</strong><small>Managed jobsite equipment and facilities</small></span></a>
+            <a href="data-centers.html" data-page="datacenter"><img src="assets/img/hero-hall.webp" alt="" loading="lazy"><span><strong>Data Center Evolution</strong><small>New builds, Day 2 retrofits, expansions</small></span></a>
+            <a href="#" data-proto="Prefabricated &amp; Modular Solutions"><img src="assets/img/pillar-prefab.webp" alt="" loading="lazy"><span><strong>Prefab &amp; Modular</strong><small>Repeatable, offsite-built systems</small></span></a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="case-study.html" data-page="case">Projects</a></li>
         <li><a class="nav-link" href="about.html" data-page="about">About</a></li>
         <li><a class="nav-link" href="contact.html" data-page="contact" aria-current="page">Contact</a></li>
       </ul>
@@ -135,7 +144,7 @@
           <div class="field"><label for="role">I am a <span class="req">*</span></label><select class="input" id="role" name="role" required><option value="">Select one</option><option value="gc">General contractor</option><option value="contractor">Roofing or cladding contractor</option><option value="builder">Metal building builder</option><option value="architect">Architect or specifier</option><option value="owner">Building owner</option><option value="other">Other</option></select><span class="err">Please choose one.</span></div>
           <div class="field"><label for="em">Work email <span class="req">*</span></label><input class="input" id="em" name="email" type="email" autocomplete="email" required><span class="err">Please enter a valid email.</span></div>
           <div class="field"><label for="ph">Phone <span class="req">*</span></label><input class="input" id="ph" name="phone" type="tel" autocomplete="tel" required><span class="err">Please enter a phone number.</span></div>
-          <div class="field"><label for="cat">Product category <span class="req">*</span></label><select class="input" id="cat" name="product_category" required><option value="">Select one</option><option>Metal Roofing</option><option>Metal Wall Panels</option><option>Roof Attachments &amp; Snow Retention</option><option>Several categories</option><option>Not sure yet</option></select><span class="err">Please choose a category.</span></div>
+          <div class="field"><label for="cat">Product category <span class="req">*</span></label><select class="input" id="cat" name="product_category" required><option value="">Select one</option><option>Metal Roofing</option><option>Metal Wall Panels</option><option>Roof Attachments &amp; Snow Retention</option><option value="Data Center Evolution" data-key="dc">Data center project</option><option value="Operational Construction Support" data-key="ops">Operational construction support</option><option value="Prefabricated &amp; Modular" data-key="prefab">Prefab &amp; modular</option><option>Several categories</option><option>Not sure yet</option></select><span class="err">Please choose a category.</span></div>
           <div class="field"><label for="loc">Project location <span class="req">*</span></label><input class="input" id="loc" name="location" placeholder="City, State" required><span class="err">Please enter the project location.</span></div>
         </div>
 
@@ -196,7 +205,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="Blackforest Supply home"><img src="assets/img/bf-mark-white.png" alt="" width="40" height="27" loading="lazy"><span>Blackforest <b>Supply</b></span></a>
+        <a class="brand" href="index.html" aria-label="Blackforest Supply home"><img class="brand-mark" src="assets/img/bf-mark-white.png" alt="" width="40" height="27" loading="lazy"><img class="brand-word" src="assets/img/bf-logo-horizontal-white.png" alt="Blackforest Supply" width="465" height="47"></a>
         <p>Distributor of commercial building exterior systems from ATAS, Central States, CENTRIA, S-5! and more.</p>
         <a class="btn btn-signal btn-sm" href="contact.html#quote">Request a Quote <span class="ic"><svg class="icon"><use href="#i-ur"/></svg></span></a>
       </div>
@@ -206,6 +215,15 @@
           <li><a href="metal-roofing.html">Metal Roofing</a></li>
           <li><a href="metal-wall-panels.html">Metal Wall Panels</a></li>
           <li><a href="roof-attachments-snow-retention.html">Roof Attachments &amp; Snow Retention</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Solutions</h2>
+        <ul>
+          <li><a href="index.html#products">Specialty Building Systems</a></li>
+          <li><a href="#" data-proto="Operational Construction Support">Operational Support</a></li>
+          <li><a href="data-centers.html">Data Center Evolution</a></li>
+          <li><a href="#" data-proto="Prefabricated &amp; Modular Solutions">Prefab &amp; Modular</a></li>
         </ul>
       </div>
       <div>
@@ -220,6 +238,7 @@
       <div>
         <h2>Company</h2>
         <ul>
+          <li><a href="case-study.html">Projects</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="contact.html#quote">Request a Quote</a></li>
@@ -257,6 +276,8 @@
       <li><a href="metal-roofing.html" data-page="metal-roofing">Category: Metal Roofing</a></li>
       <li><a href="metal-wall-panels.html" data-page="metal-wall-panels">Category: Metal Wall Panels</a></li>
       <li><a href="roof-attachments-snow-retention.html" data-page="roof-attachments-snow-retention">Category: Attachments &amp; Snow</a></li>
+      <li><a href="data-centers.html" data-page="datacenter">Data Center Evolution</a></li>
+      <li><a href="case-study.html" data-page="case">Case study</a></li>
       <li><a href="about.html" data-page="about">About</a></li>
       <li><a href="contact.html" data-page="contact" aria-current="page">Contact &amp; Quote</a></li>
     </ol>

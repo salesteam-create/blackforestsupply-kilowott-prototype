@@ -14,6 +14,8 @@ Lead-generation site for a distributor of commercial building exterior systems (
 | Category: Roof Attachments & Snow Retention | `site/roof-attachments-snow-retention.html` | Same template |
 | About | `site/about.html` | Story, mission, values, team, service area |
 | Contact | `site/contact.html` | General quote/contact form, contact details |
+| Data Center Evolution | `site/data-centers.html` | Existing service kept from the current site: lifecycle, systems, case study, FAQ |
+| Case study | `site/case-study.html` | Project story template (sample content) |
 
 ### Category pages scale from one template
 

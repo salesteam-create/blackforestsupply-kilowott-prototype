@@ -309,6 +309,9 @@
   $$('[data-email]').forEach(function (a) { a.addEventListener('click', function () { window.dataLayer.push({ event: 'email_click', page: location.pathname, source: touch.utm_source }); }); });
 
   // Pre-select "I am a" from links like contact.html?role=gc
+  var catParam = new URLSearchParams(location.search).get('category');
+  var catSel = $('select[name="product_category"]');
+  if (catParam && catSel) Array.prototype.forEach.call(catSel.options, function (o) { if (o.getAttribute('data-key') === catParam) catSel.value = o.value; });
   var roleParam = new URLSearchParams(location.search).get('role');
   var roleSel = $('select[name="role"]');
   if (roleParam && roleSel) Array.prototype.forEach.call(roleSel.options, function (o) { if (o.value === roleParam) roleSel.value = roleParam; });

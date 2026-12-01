@@ -855,3 +855,15 @@ h1 em,h2 em,h3 em,.serif,.statement-text em{font-family:var(--display);font-styl
 .q blockquote{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.45}
 .aside-quote,.mission{font-size:1.1rem;line-height:1.5}
 h1 em,h2 em,h3 em,.serif,.statement-text em{font-style:italic}
+
+/* Client logo (header + footer) */
+.brand{gap:12px}
+.brand .brand-mark{width:38px;height:auto}
+.brand .brand-word{width:auto;height:18px}
+.site-footer .brand .brand-word{height:20px}
+@media(max-width:420px){.brand .brand-word{height:13px}.brand .brand-mark{width:30px}}
+/* Four pillars: 4 across on desktop */
+@media(min-width:1080px){.pillars-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Products menu sits beside Solutions; keep dropdowns inside the viewport */
+.has-menu:first-child .menu{left:0;transform:translate(0,10px) scale(.98)}
+.has-menu:first-child:hover .menu,.has-menu:first-child.open .menu,.has-menu:first-child:focus-within .menu{transform:translate(0,0) scale(1)}
