@@ -44,3 +44,11 @@ python3 build.py
 - **Signature motif:** topographic contour lines (`src/assets/img/topo-*.svg`), soft drifting light and a fine film grain.
 - **Motion:** slow crossfading hero slideshow with Ken Burns zoom, blur-up reveals, scroll-lit statement, sticky data center story, gentle parallax, count-up stats and page transitions. All motion is switched off for visitors who prefer reduced motion.
 - **Photography:** free-to-use images from Unsplash (Unsplash License), stored locally in `src/assets/img`. Replace with Blackforest Supply's own project photography where available.
+
+## Publishing to GitHub Pages
+
+`.github/workflows/pages.yml` rebuilds the site with `python3 build.py` and publishes the `site/` folder on every push to `claude/amazing-edison-kg8awg` (or manually from the Actions tab).
+
+One-time setup: **Settings > Pages > Build and deployment > Source: GitHub Actions**. The site will then be at `https://salesteam-create.github.io/blackforestsupply-kilowott-prototype/`.
+
+Note: the repository is public, so the Pages site is publicly reachable. Pages carry a `noindex` tag so search engines do not list them.
