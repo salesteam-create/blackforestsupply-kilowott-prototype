@@ -736,3 +736,9 @@ body.nav-open .proto,body.nav-open .mobile-cta{display:none}
 .dcx-chip span{font-size:.82rem;color:var(--muted)}
 @media(max-width:600px){.dcx-tabs{border-radius:18px}.dcx-media{min-height:300px}}
 .dcx-tabs{width:100%;flex-wrap:nowrap}.dcx-tabs button{flex:1;justify-content:center;padding:11px 8px;white-space:nowrap}@media(max-width:600px){.dcx-tabs{flex-wrap:wrap}.dcx-tabs button{flex:1 1 40%}}
+/* Placeholder brand logos (product page) */
+.logo-tile{height:auto;padding:22px 14px;gap:12px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.logo-tile .mk{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,var(--pine),var(--ever));display:inline-flex;align-items:center;justify-content:center;color:var(--signal);box-shadow:0 6px 14px -6px rgba(13,36,29,.45),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .8s var(--ease)}
+.logo-tile .mk .icon{width:24px;height:24px;stroke-width:1.5}
+.logo-tile b{font:600 .92rem/1.2 var(--display);letter-spacing:-.01em;color:var(--text);text-align:center}
+.logo-tile:hover .mk{transform:translateY(-2px) rotate(-4deg)}
