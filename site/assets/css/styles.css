@@ -867,3 +867,4 @@ h1 em,h2 em,h3 em,.serif,.statement-text em{font-style:italic}
 /* Products menu sits beside Solutions; keep dropdowns inside the viewport */
 .has-menu:first-child .menu{left:0;transform:translate(0,10px) scale(.98)}
 .has-menu:first-child:hover .menu,.has-menu:first-child.open .menu,.has-menu:first-child:focus-within .menu{transform:translate(0,0) scale(1)}
+.hero h1{margin-bottom:34px}
