@@ -166,6 +166,25 @@
     steps.forEach(function (s) { so.observe(s); });
   }
 
+  /* ---------- Data center tabs ---------- */
+  var tabs = $$('.dcx-tabs [role=tab]');
+  function selectTab(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t;
+      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      doc.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+    $$('.dcx-media img').forEach(function (im) { im.classList.toggle('on', im.getAttribute('data-tab') === t.id); });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') selectTab(tabs[(i + 1) % tabs.length], true);
+      if (e.key === 'ArrowLeft') selectTab(tabs[(i + tabs.length - 1) % tabs.length], true);
+    });
+  });
+
   /* ---------- Parallax + scroll-linked progress (one rAF loop) ---------- */
   var px = $$('[data-parallax]'), lines = $$('.progress-line i'), ticking = false;
   function frame() {

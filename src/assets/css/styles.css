@@ -712,3 +712,27 @@ body.nav-open .proto,body.nav-open .mobile-cta{display:none}
 @media(hover:none){.pgo{opacity:1;transform:none}}
 @media(max-width:560px){.pcard{aspect-ratio:4/3.4}}
 .pcard img[src*="hero-hall"]{height:135%;top:auto;bottom:0}
+/* Data center tabs (light) */
+.dcx{background:linear-gradient(180deg,var(--paper) 0%,var(--mist) 100%);position:relative;overflow:hidden}
+.dcx-grid{display:grid;gap:24px;align-items:stretch;background:#fff;border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow)}
+@media(min-width:980px){.dcx-grid{grid-template-columns:.9fr 1.1fr}}
+.dcx-copy{padding:clamp(18px,3vw,40px);display:flex;flex-direction:column;align-items:flex-start}
+.dcx-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px;background:var(--mist);margin-bottom:34px}
+.dcx-tabs button{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;padding:11px 16px;border-radius:999px;font:600 .9rem/1 var(--sans);color:var(--muted);cursor:pointer;transition:background .5s,color .5s,box-shadow .5s}
+.dcx-tabs button .icon{width:17px;height:17px}
+.dcx-tabs button:hover{color:var(--text)}
+.dcx-tabs button[aria-selected="true"]{background:var(--ever);color:#fff;box-shadow:var(--shadow)}
+.dcx-tabs button[aria-selected="true"] .icon{color:var(--signal)}
+.dcx-panel{margin-bottom:32px;animation:rise .8s var(--ease-slow)}
+.dcx-panel h3{font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:500;letter-spacing:-.035em;margin-bottom:14px;color:var(--text)}
+.dcx-panel p{color:var(--muted);font-size:1.05rem;max-width:44ch}
+.dcx-panel .ticks{margin-top:18px}
+.dcx-copy .btn{margin-top:auto}
+.dcx-media{position:relative;min-height:440px;border-radius:calc(var(--r-lg) - 8px);overflow:hidden}
+.dcx-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 6s var(--ease-slow)}
+.dcx-media img.on{opacity:1;transform:scale(1)}
+.dcx-chip{position:absolute;left:16px;bottom:16px;max-width:280px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+.dcx-chip b{display:block;font:600 1.05rem/1.2 var(--display);color:var(--ever)}
+.dcx-chip span{font-size:.82rem;color:var(--muted)}
+@media(max-width:600px){.dcx-tabs{border-radius:18px}.dcx-media{min-height:300px}}
+.dcx-tabs{width:100%;flex-wrap:nowrap}.dcx-tabs button{flex:1;justify-content:center;padding:11px 8px;white-space:nowrap}@media(max-width:600px){.dcx-tabs{flex-wrap:wrap}.dcx-tabs button{flex:1 1 40%}}

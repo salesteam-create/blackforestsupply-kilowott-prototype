@@ -131,48 +131,45 @@
     </div>
   </section>
 
-  <!-- DATA CENTER STORY: sticky image, scrolling chapters -->
-  <section class="section dark story" aria-labelledby="dc-title">
-    <div class="topo"></div>
-    <div class="glow g1"></div><div class="glow g2"></div>
+  <!-- DATA CENTER: light, tabbed lifecycle -->
+  <section class="section dcx" aria-labelledby="dc-title">
     <div class="wrap">
       <div class="head duo">
         <div>
           <span class="tag" data-reveal>Data Center Evolution</span>
-          <h2 id="dc-title" class="split">The supply partner that <em>stays on after handover.</em></h2>
+          <h2 id="dc-title" class="split">The partner that <em>stays after handover.</em></h2>
         </div>
-        <p class="lead" data-reveal>Central Ohio is one of the busiest data center regions in the US. We keep envelope and specialty packages on schedule, from first pour to every upgrade after.</p>
+        <p class="lead" data-reveal>From first pour to every upgrade after, we keep your data center packages on schedule.</p>
       </div>
-      <div class="story-grid">
-        <div class="story-media">
-          <img class="on" src="assets/img/steel-frame.webp" alt="Steel frame of a new building rising beside tower cranes" loading="lazy">
-          <img src="assets/img/dc-racks.webp" alt="Cabling inside live server racks" loading="lazy">
-          <img src="assets/img/hero-hall.webp" alt="Bright, newly expanded data hall" loading="lazy">
-          <div class="glass"><span>Lifecycle stage</span><b data-story-cap>New builds</b></div>
+      <div class="dcx-grid" data-reveal>
+        <div class="dcx-copy">
+          <div class="dcx-tabs" role="tablist" aria-label="Data center lifecycle">
+            <button role="tab" id="t-new" aria-controls="p-new" aria-selected="true"><svg class="icon"><use href="#i-building"/></svg>New builds</button>
+            <button role="tab" id="t-d2" aria-controls="p-d2" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-refresh"/></svg>Day 2 retrofits</button>
+            <button role="tab" id="t-exp" aria-controls="p-exp" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-expand"/></svg>Expansions</button>
+          </div>
+          <div class="dcx-panel" role="tabpanel" id="p-new" aria-labelledby="t-new">
+            <h3>Staged to your critical path.</h3>
+            <p>Long-lead items flagged at design stage, with inventory reserved against your schedule.</p>
+            <ul class="ticks"><li><svg class="icon"><use href="#i-check"/></svg>Long-lead risk review</li><li><svg class="icon"><use href="#i-check"/></svg>Deliveries sequenced by phase</li></ul>
+          </div>
+          <div class="dcx-panel" role="tabpanel" id="p-d2" aria-labelledby="t-d2" hidden>
+            <h3>Rapid response in live halls.</h3>
+            <p>Pre-kitted materials timed to your change-control windows, so uptime is never at risk.</p>
+            <ul class="ticks"><li><svg class="icon"><use href="#i-check"/></svg>Night and weekend deliveries</li><li><svg class="icon"><use href="#i-check"/></svg>24/7 line for urgent work</li></ul>
+          </div>
+          <div class="dcx-panel" role="tabpanel" id="p-exp" aria-labelledby="t-exp" hidden>
+            <h3>New halls that match.</h3>
+            <p>Like-for-like systems, framework pricing and one rep across every phase.</p>
+            <ul class="ticks"><li><svg class="icon"><use href="#i-check"/></svg>Matched systems and finishes</li><li><svg class="icon"><use href="#i-check"/></svg>Records kept from every build</li></ul>
+          </div>
+          <a class="btn btn-ink" href="data-centers.html">Explore Data Centers <span class="ic"><svg class="icon"><use href="#i-ur"/></svg></span></a>
         </div>
-        <div class="story-steps">
-          <article class="story-step on" data-cap="New builds">
-            <img class="inline-img" src="assets/img/steel-frame.webp" alt="" loading="lazy">
-            <span class="k"><svg class="icon"><use href="#i-building"/></svg>01 &middot; New builds</span>
-            <h3>Envelope packages staged to your critical path.</h3>
-            <p>Hyperscale and colocation campuses can't wait on a late louver or expansion joint. We flag long-lead items at design stage and reserve inventory against your schedule.</p>
-            <ul><li><svg class="icon"><use href="#i-check"/></svg>Long-lead risk review at pre-construction</li><li><svg class="icon"><use href="#i-check"/></svg>Deliveries sequenced by building and phase</li></ul>
-          </article>
-          <article class="story-step" data-cap="Day 2 retrofits">
-            <img class="inline-img" src="assets/img/dc-racks.webp" alt="" loading="lazy">
-            <span class="k"><svg class="icon"><use href="#i-refresh"/></svg>02 &middot; Day 2 retrofits</span>
-            <h3>Rapid response inside live, operating halls.</h3>
-            <p>Upgrades where uptime is non-negotiable. Materials arrive pre-kitted, labeled by grid location and timed to your change-control windows.</p>
-            <ul><li><svg class="icon"><use href="#i-check"/></svg>Night and weekend delivery windows</li><li><svg class="icon"><use href="#i-check"/></svg>24/7 line for urgent live-site work</li></ul>
-          </article>
-          <article class="story-step" data-cap="Expansions">
-            <img class="inline-img" src="assets/img/hero-hall.webp" alt="" loading="lazy">
-            <span class="k"><svg class="icon"><use href="#i-expand"/></svg>03 &middot; Expansions</span>
-            <h3>New halls that match what's already there.</h3>
-            <p>Like-for-like system matching, framework pricing across phases and records kept from every previous build.</p>
-            <ul><li><svg class="icon"><use href="#i-check"/></svg>Matched systems and finishes</li><li><svg class="icon"><use href="#i-check"/></svg>One rep across every phase</li></ul>
-            <div class="btn-row" style="margin-top:30px"><a class="btn btn-signal" href="data-centers.html">Explore Data Centers <span class="ic"><svg class="icon"><use href="#i-ur"/></svg></span></a></div>
-          </article>
+        <div class="dcx-media">
+          <img class="on" data-tab="t-new" src="assets/img/steel-frame.webp" alt="Steel frame of a new building rising beside tower cranes" loading="lazy">
+          <img data-tab="t-d2" src="assets/img/dc-patch.webp" alt="Network cabling in a live server rack" loading="lazy">
+          <img data-tab="t-exp" src="assets/img/hero-hall.webp" alt="Bright, newly expanded data hall" loading="lazy" style="object-position:75% 70%">
+          <div class="dcx-chip"><b>Central Ohio</b><span>One of the busiest data center regions in the US</span></div>
         </div>
       </div>
     </div>
