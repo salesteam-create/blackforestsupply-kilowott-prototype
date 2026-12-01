@@ -166,6 +166,18 @@
     steps.forEach(function (s) { so.observe(s); });
   }
 
+  /* ---------- Product families: hover/focus reveals image ---------- */
+  var famRows = $$('.fam-row'), famImgs = $$('.fam-media img'), famN = $('[data-fam-n]');
+  function famShow(i) {
+    famRows.forEach(function (r, k) { r.classList.toggle('on', k === i); });
+    famImgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
+    if (famN) famN.textContent = '0' + (i + 1);
+  }
+  famRows.forEach(function (r, i) {
+    r.addEventListener('mouseenter', function () { famShow(i); });
+    r.addEventListener('focus', function () { famShow(i); });
+  });
+
   /* ---------- Data center tabs ---------- */
   var tabs = $$('.dcx-tabs [role=tab]');
   function selectTab(t, focus) {
