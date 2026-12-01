@@ -688,3 +688,7 @@ body.nav-open .proto,body.nav-open .mobile-cta{display:none}
 .hero-slide.light::after,.page-frame.light .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,24,20,.8) 0%,rgba(10,24,20,.6) 34%,rgba(10,24,20,.12) 62%,rgba(10,24,20,0) 75%)}
 @media(max-width:760px){.hero-slide.light::after,.page-frame.light .bg::after{background:linear-gradient(180deg,rgba(10,24,20,.35),rgba(10,24,20,.72) 45%,rgba(10,24,20,.85))}}
 .hero h1{max-width:none;font-size:clamp(2.6rem,6.2vw,5.8rem)}
+.hero-content>.hero-dots{width:150px;justify-self:end;align-self:end;margin-bottom:22px;animation:rise 1.6s 1.4s var(--ease-slow) both}
+@media(min-width:1000px){.hero-content{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:999px){.hero-content>.hero-dots{justify-self:start;margin:0}}
+.hero .lead{max-width:40ch;margin-bottom:36px}
