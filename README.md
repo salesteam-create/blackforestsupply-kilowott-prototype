@@ -11,6 +11,7 @@ Presales prototype by Kilowott for Blackforest Supply (thebfsupply.com). It show
 | 3 | Product category (Air & Water Barriers) | `site/air-water-barriers.html` | What it is, where it's used, system comparison with lead times, brands, gated spec downloads, FAQ |
 | 4 | Case study template | `site/case-study.html` | Challenge, approach, systems supplied, outcome metrics, testimonial |
 | 5 | Request a Quote | `site/request-a-quote.html` | Four-step form: project type, products, location and timing, drawing upload, contact |
+| 6 | About & Team | `site/about.html` | Story and mission, four values, team (placeholder profiles), service area and HQ |
 
 Open `site/index.html` in a browser, or host the `site/` folder on any static host. A "Prototype screens" button (bottom left) jumps between the five screens. Links to pages outside the prototype scope show a short notice instead of a dead link, so the full sitemap is still visible in the header and footer.
 
