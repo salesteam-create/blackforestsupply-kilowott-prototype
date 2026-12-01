@@ -805,3 +805,71 @@ body.nav-open .proto,body.nav-open .mobile-cta{display:none}
 .why-light .reason .ico{background:linear-gradient(145deg,var(--pine),var(--ever));color:var(--signal)}
 .why-light .reason h3{color:var(--text)}
 .why-light .reason p{color:var(--muted)}
+
+/* =========================================================
+   Brand fonts (current Blackforest Supply branding):
+   Cormorant Garamond for headings and accents, DM Sans for body/UI
+   ========================================================= */
+:root{
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.012em;line-height:1.04}
+h1{font-size:clamp(2.9rem,7.4vw,6.8rem)}
+h2{font-size:clamp(2.3rem,4.9vw,4.3rem)}
+h3{font-size:clamp(1.45rem,2.1vw,1.8rem);line-height:1.12}
+h1 em,h2 em,h3 em,.serif{font-weight:500;letter-spacing:-.005em}
+.hero h1{font-size:clamp(3rem,6.6vw,6.2rem)}
+.page-in h1{font-size:clamp(2.7rem,6vw,5.4rem)}
+.prod-copy h1{font-size:clamp(2.7rem,5.8vw,5.2rem)}
+.quote-frame h1{font-size:clamp(2.6rem,5.4vw,4.8rem)}
+.statement-text{font-weight:600;letter-spacing:-.01em;font-size:clamp(2.2rem,5.2vw,4.6rem);line-height:1.06}
+.stat b,.metrics b,.outcomes b,.fact b,.story-media .glass b{font-weight:600;letter-spacing:-.01em}
+.cta-side .phone,.dcx-panel h3,.fam-row b,.pcard h3,.tile h3,.case-panel h3,.story-step h3{letter-spacing:-.01em;font-weight:600}
+.dcx-panel h3{font-size:clamp(1.9rem,3vw,2.6rem)}
+.fam-row b{font-size:clamp(1.45rem,2.3vw,1.9rem)}
+.brand span{font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:.01em}
+.menu strong,.faq summary,td b,.chip,.hq-info b,.dcx-chip b,legend,.success h2{font-family:var(--sans)}
+.faq summary{font-weight:600;letter-spacing:-.005em}
+.q blockquote,.aside-quote,.pull blockquote,.mission{font-weight:500}
+
+/* Products dropdown: three categories in one column */
+.menu.menu-3{grid-template-columns:1fr;width:min(380px,90vw)}
+
+/* Brand wordmarks (marquee + category pages) */
+.brands-marquee .marquee-item{gap:34px}
+.marquee-item .wm{font:700 1.9rem/1 var(--display);letter-spacing:.01em;color:var(--ever)}
+.marquee-item .wm.muted{font-style:italic;font-weight:500;color:var(--muted)}
+.brand-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.brand-card{background:#fff;border-radius:var(--r);padding:28px 26px;box-shadow:var(--shadow);transition:transform 1s var(--ease)}
+.brand-card:hover{transform:translateY(-5px)}
+.brand-card .wm{display:block;font:700 2.2rem/1 var(--display);color:var(--ever);margin-bottom:12px}
+.brand-card p{margin:0;color:var(--muted);font-size:.95rem}
+.states.uses{margin-top:6px}
+
+/* Category quote band */
+.quote-band{background:linear-gradient(180deg,var(--ever),var(--ink));color:var(--on-d)}
+.quote-band .lead-intro p{color:var(--on-d-muted)}
+.quote-band h2{color:#fff}
+.quote-band .tag{background:rgba(217,238,226,.1);color:var(--mint)}
+.quote-band .tag::before{background:var(--signal)}
+.lead-grid{display:grid;gap:40px;align-items:start}
+@media(min-width:1000px){.lead-grid{grid-template-columns:.8fr 1.2fr;gap:64px}}
+.lead-intro h2{margin:0 0 18px}
+.lead-intro .next-steps{margin:28px 0}
+.phone-line{display:inline-flex;align-items:center;gap:10px;color:var(--signal);text-decoration:none;font-weight:600}
+.lead-card{color:var(--text)}
+.form-title{font:600 2rem/1.1 var(--display);margin-bottom:6px}
+.lead-form .btn{margin-top:8px}
+.lead-success h3{font:600 1.8rem/1.15 var(--display);margin:0 0 10px}
+.lead-success>p{color:var(--muted)}
+.lead-success .tick{width:64px;height:64px;border-radius:50%;background:var(--signal);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;margin-bottom:18px}
+.lead-success .tick .icon{width:30px;height:30px;stroke-width:2}
+.track{margin-top:22px;border-radius:16px;background:var(--mist);padding:18px 20px}
+.track b{display:block;font:600 .78rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--moss);margin-bottom:12px}
+.track dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:.86rem}
+.track dt{color:var(--muted)}
+.track dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.proto-panel .sim{display:block;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--signal);color:var(--ink);font-size:.8rem;font-weight:600;text-decoration:none}
+.stat b,.fact b,.metrics b,.outcomes b,.pn,.fn,.cta-side .phone{font-variant-numeric:lining-nums}

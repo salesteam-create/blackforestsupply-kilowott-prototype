@@ -272,6 +272,90 @@
     b.addEventListener('click', function (e) { e.preventDefault(); showToast('Prototype: this would download "' + b.getAttribute('data-download') + '".'); });
   });
 
+  /* ---------- Lead source tracking (every form, every channel) ----------
+     Captures ad/campaign parameters and the Google Ads click id on arrival,
+     keeps them for the visit, remembers the first-touch source, and writes
+     them into hidden fields on every quote form. Events go to dataLayer
+     for Google Tag Manager / GA4 / Google Ads conversion tracking. */
+  window.dataLayer = window.dataLayer || [];
+  var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
+  var touch = (function () {
+    var params = new URLSearchParams(location.search), t = {}, fromAd = false;
+    try { t = JSON.parse(sessionStorage.getItem('bf_touch') || '{}'); } catch (e) { t = {}; }
+    TRACK_KEYS.forEach(function (k) { if (params.get(k)) fromAd = true; });
+    if (fromAd) TRACK_KEYS.forEach(function (k) { t[k] = params.get(k) || ''; });
+    var refHost = '';
+    try { refHost = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { refHost = ''; }
+    if (!t.landing_page || fromAd) {
+      t.landing_page = (location.pathname.split('/').pop() || 'index.html') + (location.search || '');
+      t.referrer = refHost || '(direct)';
+    }
+    if (!t.utm_source) {
+      t.utm_source = /google\./.test(refHost) ? 'google' : (refHost && refHost !== location.hostname ? refHost : '(direct)');
+      t.utm_medium = /google\./.test(refHost) ? 'organic' : (refHost && refHost !== location.hostname ? 'referral' : '(none)');
+    }
+    try { sessionStorage.setItem('bf_touch', JSON.stringify(t)); } catch (e) {}
+    var first = null;
+    try { first = localStorage.getItem('bf_first_touch'); } catch (e) {}
+    if (!first) {
+      first = t.utm_source + ' / ' + t.utm_medium;
+      try { localStorage.setItem('bf_first_touch', first); } catch (e) {}
+    }
+    t.first_touch_source = first;
+    return t;
+  })();
+
+  $$('[data-call]').forEach(function (a) { a.addEventListener('click', function () { window.dataLayer.push({ event: 'phone_click', page: location.pathname, source: touch.utm_source }); }); });
+  $$('[data-email]').forEach(function (a) { a.addEventListener('click', function () { window.dataLayer.push({ event: 'email_click', page: location.pathname, source: touch.utm_source }); }); });
+
+  // Pre-select "I am a" from links like contact.html?role=gc
+  var roleParam = new URLSearchParams(location.search).get('role');
+  var roleSel = $('select[name="role"]');
+  if (roleParam && roleSel) Array.prototype.forEach.call(roleSel.options, function (o) { if (o.value === roleParam) roleSel.value = roleParam; });
+
+  /* ---------- Lead forms (category quote forms + contact form) ---------- */
+  $$('form[data-lead]').forEach(function (f) {
+    var card = f.parentElement, success = $('.lead-success', card);
+    function setE(field, on) { if (!field) return; field.classList.toggle('invalid', on); var i = field.querySelector('.input'); if (i) i.setAttribute('aria-invalid', on); }
+    function bad(i) { return !i.value.trim() || (i.type === 'email' && !EMAIL.test(i.value)); }
+    f.addEventListener('input', function (e) { var fl = e.target.closest('.field'); if (fl && fl.classList.contains('invalid')) setE(fl, bad(e.target)); });
+    f.addEventListener('change', function (e) { var fl = e.target.closest('.field'); if (fl && fl.classList.contains('invalid') && e.target.classList.contains('input')) setE(fl, bad(e.target)); });
+    var fin = $('input[type=file]', f), fl = $('.file-list', f), drop = $('.drop', f);
+    if (fin) {
+      fin.addEventListener('change', function () { fl.textContent = fin.files.length ? '✓ ' + Array.prototype.map.call(fin.files, function (x) { return x.name; }).join(', ') : ''; });
+      ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function () { drop.classList.add('drag'); }); });
+      ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function () { drop.classList.remove('drag'); }); });
+    }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var first = null;
+      $$('.input[required]', f).forEach(function (i) { var b = bad(i); setE(i.closest('.field'), b); if (b && !first) first = i; });
+      if (first) { first.focus(); return; }
+      // fill hidden tracking fields
+      var hidden = { page_url: location.pathname.split('/').pop() || 'index.html' };
+      TRACK_KEYS.concat(['landing_page', 'referrer', 'first_touch_source']).forEach(function (k) { hidden[k] = touch[k] || ''; });
+      Object.keys(hidden).forEach(function (k) { var h = f.querySelector('input[type=hidden][name="' + k + '"]'); if (h) h.value = hidden[k]; });
+      var data = {};
+      new FormData(f).forEach(function (v, k) { if (typeof v === 'string') data[k] = data[k] ? data[k] + ', ' + v : v; });
+      window.dataLayer.push({ event: 'quote_request', form_name: data.form_name, product_category: data.product_category, lead_source: data.utm_source, lead_medium: data.utm_medium, campaign: data.utm_campaign });
+      // prototype confirmation + visible tracking summary (built with textContent, never markup)
+      f.hidden = true;
+      success.textContent = '';
+      var tick = doc.createElement('div'); tick.className = 'tick'; tick.innerHTML = '<svg class="icon"><use href="#i-check"/></svg>';
+      var h3 = doc.createElement('h3'); h3.textContent = 'Thanks' + (data.first_name ? ', ' + data.first_name : '') + '. Your quote request is in.';
+      var p = doc.createElement('p'); p.textContent = 'A rep will reply within one business day with pricing and lead times. Prototype: nothing is sent or stored.';
+      var box = doc.createElement('div'); box.className = 'track';
+      var bt = doc.createElement('b'); bt.textContent = 'Lead tracking captured with this request';
+      var dl = doc.createElement('dl');
+      [['Form', data.form_name], ['Product category', data.product_category], ['Source / medium', (data.utm_source || '') + ' / ' + (data.utm_medium || '')], ['Campaign', data.utm_campaign || '(none)'], ['Keyword', data.utm_term || '(none)'], ['Google Ads click ID', data.gclid || '(none)'], ['Landing page', data.landing_page], ['Referrer', data.referrer], ['First touch', data.first_touch_source], ['Submitted from', data.page_url]].forEach(function (r) {
+        var dt = doc.createElement('dt'); dt.textContent = r[0]; var dd = doc.createElement('dd'); dd.textContent = r[1] || '(none)'; dl.appendChild(dt); dl.appendChild(dd);
+      });
+      box.appendChild(bt); box.appendChild(dl);
+      success.appendChild(tick); success.appendChild(h3); success.appendChild(p); success.appendChild(box);
+      success.hidden = false; success.focus();
+    });
+  });
+
   /* ---------- Request a Quote: multi-step form ---------- */
   var form = $('#quote-form');
   if (!form) return;

@@ -2,18 +2,26 @@
 
 Presales prototype by Kilowott for Blackforest Supply (thebfsupply.com). It shows, in five linked screens, how a rebuilt site fixes the issues in the website review: no proof, missing pillar pages, a single generic form and weak SEO/AEO foundations.
 
-## Screens
+## Scope (client brief)
 
-| # | Page | File | Fixes |
-|---|------|------|-------|
-| 1 | Homepage | `site/index.html` | Proof strip, four linked pillars, data center callout, featured case study, testimonials, process, real markets, spec library, contact in header |
-| 2 | Data Center Evolution | `site/data-centers.html` | Biggest market now has a full page: lifecycle stages, reasons, systems, case study, FAQ with schema, quote CTA |
-| 3 | Product category (Air & Water Barriers) | `site/air-water-barriers.html` | What it is, where it's used, system comparison with lead times, brands, gated spec downloads, FAQ |
-| 4 | Case study template | `site/case-study.html` | Challenge, approach, systems supplied, outcome metrics, testimonial |
-| 5 | Request a Quote | `site/request-a-quote.html` | Four-step form: project type, products, location and timing, drawing upload, contact |
-| 6 | About & Team | `site/about.html` | Story and mission, four values, team (placeholder profiles), service area and HQ |
+Lead-generation site for a distributor of commercial building exterior systems (ATAS, Central States, CENTRIA, S-5!). Buyers are GCs, contractors and metal building builders. No ecommerce, no SKU pages.
 
-Open `site/index.html` in a browser, or host the `site/` folder on any static host. A "Prototype screens" button (bottom left) jumps between the five screens. Links to pages outside the prototype scope show a short notice instead of a dead link, so the full sitemap is still visible in the header and footer.
+| Page | File | What it does |
+|---|---|---|
+| Home | `site/index.html` | Positioning, brands, product categories, who we serve, why buy here, testimonials, quote CTAs |
+| Category: Metal Roofing | `site/metal-roofing.html` | Overview, products and specs with lead times, brands, downloads, FAQ, **own quote form** |
+| Category: Metal Wall Panels | `site/metal-wall-panels.html` | Same template |
+| Category: Roof Attachments & Snow Retention | `site/roof-attachments-snow-retention.html` | Same template |
+| About | `site/about.html` | Story, mission, values, team, service area |
+| Contact | `site/contact.html` | General quote/contact form, contact details |
+
+### Category pages scale from one template
+
+Category pages are generated from `src/templates/category.html` and `src/data/categories.json`. To add a category, add one entry to the JSON file (name, slug, copy, products, brands, downloads, FAQ, image) and run `python3 build.py`. Each generated page gets its own SEO title, FAQ schema and a quote form tagged with that category.
+
+### Lead tracking
+
+Every quote form carries hidden fields filled by `src/assets/js/main.js`: form name, product category, page, landing page, referrer, UTM source/medium/campaign/term/content, Google Ads click ID (gclid) and first-touch source. Form submissions, phone clicks and email clicks are pushed to `dataLayer` for Google Tag Manager, GA4 and Google Ads conversion tracking. In the prototype, a confirmation panel shows what was captured. Try: `metal-roofing.html?utm_source=google&utm_medium=cpc&utm_campaign=test&gclid=TEST` then submit the form.
 
 ## Placeholders to replace before launch
 
@@ -30,7 +38,7 @@ python3 build.py
 ## Visual direction (v2)
 
 - **Palette "Evergreen & Signal":** evergreen ink `#0A1814`, forest `#0D241D`, moss `#2F6A52`, mint mist `#EEF5F0`, warm paper `#F7F6F1`, with signal chartreuse `#C8F25A` reserved for actions.
-- **Type:** Inter Tight for headlines and UI, Instrument Serif italic for accent words (Google Fonts).
+- **Type:** Blackforest Supply brand fonts: Cormorant Garamond for headings and accents, DM Sans for body and UI (Google Fonts).
 - **Signature motif:** topographic contour lines (`src/assets/img/topo-*.svg`), soft drifting light and a fine film grain.
 - **Motion:** slow crossfading hero slideshow with Ken Burns zoom, blur-up reveals, scroll-lit statement, sticky data center story, gentle parallax, count-up stats and page transitions. All motion is switched off for visitors who prefer reduced motion.
 - **Photography:** free-to-use images from Unsplash (Unsplash License), stored locally in `src/assets/img`. Replace with Blackforest Supply's own project photography where available.

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{HEAD}}
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="https://www.thebfsupply.com/{{SLUG}}">
+<meta property="og:title" content="{{NAME}} | Blackforest Supply">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:image" content="assets/img/{{IMG}}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "BreadcrumbList","itemListElement": [
+      {"@type": "ListItem","position": 1,"name": "Home","item": "https://www.thebfsupply.com/"},
+      {"@type": "ListItem","position": 2,"name": "Products","item": "https://www.thebfsupply.com/products"},
+      {"@type": "ListItem","position": 3,"name": "{{NAME_PLAIN}}","item": "https://www.thebfsupply.com/{{SLUG}}"}
+    ]},
+    {"@type": "FAQPage","mainEntity": {{FAQ_LD}}}
+  ]
+}
+</script>
+</head>
+<body data-key="{{SLUG}}">
+{{HEADER}}
+
+<main id="main">
+  <section class="prod-hero" aria-labelledby="p-h1">
+    <div class="prod-frame">
+      <div class="glow g2"></div>
+      <div class="prod-copy">
+        <nav class="crumbs on-light" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#products">Products</a></li><li aria-current="page">{{NAME}}</li></ol></nav>
+        <span class="tag" data-reveal>Distributor of {{BRAND_NAMES}}</span>
+        <h1 id="p-h1" class="split">{{NAME}}</h1>
+        <p class="lead" data-reveal style="--d:4">{{LEAD}}</p>
+        <div class="btn-row" data-reveal style="--d:5">
+          <a class="btn btn-ink" href="#quote">Get a {{NAME}} Quote <span class="ic"><svg class="icon"><use href="#i-ur"/></svg></span></a>
+          <a class="btn btn-line" href="#downloads"><svg class="icon"><use href="#i-download"/></svg> Spec Sheets</a>
+        </div>
+      </div>
+      <div class="prod-media" data-reveal="img">
+        <img src="assets/img/{{IMG}}" alt="{{NAME}} on a commercial building" style="object-position:{{IMG_POS}}">
+        <div class="facts">
+          <div class="fact glass"><b>{{FACT1}}</b><span>{{FACT1L}}</span></div>
+          <div class="fact glass"><b>{{FACT2}}</b><span>{{FACT2L}}</span></div>
+          <div class="fact glass"><b>{{FACT3}}</b><span>{{FACT3L}}</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="On this page">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#specs">Products &amp; specs</a></li>
+      <li><a href="#brands">Brands</a></li>
+      <li><a href="#downloads">Downloads</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#quote">Get a quote</a></li>
+    </ul>
+  </nav>
+
+  <section class="section" id="overview" aria-labelledby="ov-title">
+    <div class="wrap two-col">
+      <div class="prose">
+        <span class="tag" data-reveal>Overview</span>
+        <h2 id="ov-title" class="split">{{OVERVIEW_H}}</h2>
+        <p data-reveal>{{OVERVIEW_1}}</p>
+        <p data-reveal>{{OVERVIEW_2}}</p>
+      </div>
+      <div>
+        <span class="tag" data-reveal>Where it's used</span>
+        <div class="states uses" data-reveal>{{APPS}}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="specs" aria-labelledby="specs-title" style="background:var(--mist)">
+    <div class="wrap">
+      <div class="head duo">
+        <div>
+          <span class="tag" data-reveal>Products &amp; specs</span>
+          <h2 id="specs-title" class="split">What we supply <em>and how fast.</em></h2>
+        </div>
+        <p class="lead" data-reveal>Typical lead times for Central Ohio delivery. Your quote confirms dates for your project.</p>
+      </div>
+      <div class="table-wrap" data-reveal>
+        <table>
+          <thead><tr><th scope="col">Product</th><th scope="col">Best for</th><th scope="col">Specification</th><th scope="col">Typical lead time</th></tr></thead>
+          <tbody>
+{{ROWS}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="brands" aria-labelledby="brands-title">
+    <div class="wrap">
+      <div class="head duo">
+        <div>
+          <span class="tag" data-reveal>Brands we carry</span>
+          <h2 id="brands-title" class="split">Specified brands, <em>one distributor.</em></h2>
+        </div>
+        <p class="lead" data-reveal>These manufacturers sell through distributors. We give you pricing, technical support and delivery in one place.</p>
+      </div>
+      <div class="brand-cards" data-reveal>
+{{BRANDS}}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="downloads" aria-labelledby="dl-title" style="background:var(--mist)">
+    <div class="wrap res">
+      <div>
+        <span class="tag" data-reveal>Spec sheets &amp; submittals</span>
+        <h2 id="dl-title" class="split">Technical documents, <em>ready to download.</em></h2>
+        <p class="lead" data-reveal style="margin:20px 0 26px">Product data, specification sections, details and warranties for estimating and submittals.</p>
+        <a class="link" href="#quote" data-reveal>Need a full submittal package? Ask with your quote <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="docs" data-reveal style="--d:1">
+{{DOCS}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div>
+        <span class="tag" data-reveal>FAQ</span>
+        <h2 id="faq-title" class="split">{{NAME}} questions, <em>answered.</em></h2>
+        <p class="lead" data-reveal style="margin:20px 0 24px">Can't see your question? Our team answers technical questions every day.</p>
+        <a class="link" href="tel:+16145550142" data-reveal data-call>Call (614) 555-0142 <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="faq" data-reveal style="--d:1">
+{{FAQ}}
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY QUOTE FORM: tagged with this category + full source tracking -->
+  <section class="section quote-band" id="quote" aria-labelledby="q-title">
+    <div class="wrap lead-grid">
+      <div class="lead-intro">
+        <span class="tag" data-reveal>Request a quote</span>
+        <h2 id="q-title" class="split">Get {{NAME}} pricing <em>within one business day.</em></h2>
+        <p data-reveal>Tell us about the project. A technical rep will come back with pricing, lead times and any questions about the spec.</p>
+        <ol class="next-steps" data-reveal>
+          <li><div><b>We review your request</b>A rep who knows {{NAME}} reads every quote.</div></li>
+          <li><div><b>Pricing and lead times in 24 hours</b>Including trim and accessories.</div></li>
+          <li><div><b>Delivery to your site</b>Staged to your schedule.</div></li>
+        </ol>
+        <a class="phone-line" href="tel:+16145550142" data-call><svg class="icon"><use href="#i-phone"/></svg>Prefer to talk? (614) 555-0142</a>
+      </div>
+
+      <div class="form-card lead-card">
+        <form class="lead-form" data-lead novalidate>
+          <input type="hidden" name="form_name" value="Category quote">
+          <input type="hidden" name="product_category" value="{{NAME_PLAIN}}">
+          <input type="hidden" name="page_url"><input type="hidden" name="landing_page"><input type="hidden" name="referrer">
+          <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_term"><input type="hidden" name="utm_content"><input type="hidden" name="gclid"><input type="hidden" name="first_touch_source">
+
+          <div class="grid-2">
+            <div class="field"><label for="fn">First name <span class="req">*</span></label><input class="input" id="fn" name="first_name" autocomplete="given-name" required><span class="err">Please enter your first name.</span></div>
+            <div class="field"><label for="ln">Last name <span class="req">*</span></label><input class="input" id="ln" name="last_name" autocomplete="family-name" required><span class="err">Please enter your last name.</span></div>
+            <div class="field"><label for="co">Company <span class="req">*</span></label><input class="input" id="co" name="company" autocomplete="organization" required><span class="err">Please enter your company.</span></div>
+            <div class="field"><label for="role">I am a <span class="req">*</span></label><select class="input" id="role" name="role" required><option value="">Select one</option><option>General contractor</option><option>Roofing or cladding contractor</option><option>Metal building builder</option><option>Architect or specifier</option><option>Building owner</option><option>Other</option></select><span class="err">Please choose one.</span></div>
+            <div class="field"><label for="em">Work email <span class="req">*</span></label><input class="input" id="em" name="email" type="email" autocomplete="email" required><span class="err">Please enter a valid email.</span></div>
+            <div class="field"><label for="ph">Phone <span class="req">*</span></label><input class="input" id="ph" name="phone" type="tel" autocomplete="tel" required><span class="err">Please enter a phone number.</span></div>
+          </div>
+
+          <div class="field">
+            <span class="label" id="prod-label">Products needed</span>
+            <div class="options" role="group" aria-labelledby="prod-label">{{PRODUCT_OPTS}}</div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field"><label for="br">Preferred brand</label><select class="input" id="br" name="brand">{{BRAND_OPTS}}</select></div>
+            <div class="field"><label for="qty">Approx. quantity <span class="hint">(sq ft or pieces)</span></label><input class="input" id="qty" name="quantity" placeholder="e.g. 12,000 sq ft"></div>
+            <div class="field"><label for="loc">Project location <span class="req">*</span></label><input class="input" id="loc" name="location" placeholder="City, State" required><span class="err">Please enter the project location.</span></div>
+            <div class="field"><label for="when">Needed on site by</label><select class="input" id="when" name="needed_by"><option>Not sure yet</option><option>Within 2 weeks</option><option>2 to 6 weeks</option><option>6 to 12 weeks</option><option>3 months or more</option></select></div>
+          </div>
+
+          <div class="field">
+            <span class="label">Drawings or specs <span class="hint">(optional)</span></span>
+            <label class="drop" for="dw"><svg class="icon"><use href="#i-upload"/></svg><b>Drop files or click to upload</b><small>PDF, DWG, ZIP</small><input type="file" id="dw" name="drawings" multiple accept=".pdf,.dwg,.zip,.xlsx,.doc,.docx"></label>
+            <div class="file-list" aria-live="polite"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field"><label for="det">Project details <span class="hint">(optional)</span></label><textarea class="input" id="det" name="details" placeholder="Profile, gauge, color, deadlines"></textarea></div>
+            <div class="field"><label for="hear">How did you hear about us?</label><select class="input" id="hear" name="heard_from"><option value="">Select one</option><option>Google search</option><option>Google ad</option><option>Manufacturer referral</option><option>Colleague referral</option><option>Existing customer</option><option>Other</option></select></div>
+          </div>
+
+          <button type="submit" class="btn btn-signal">Send {{NAME}} Quote Request <span class="ic"><svg class="icon"><use href="#i-ur"/></svg></span></button>
+          <p class="secure"><svg class="icon"><use href="#i-lock"/></svg>Your details are only shared with our sales team.</p>
+        </form>
+        <div class="lead-success" hidden tabindex="-1"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm" aria-labelledby="rel-title">
+    <div class="wrap">
+      <div class="head"><span class="tag" data-reveal>Other categories</span><h2 id="rel-title" class="split" style="font-size:clamp(1.8rem,3vw,2.6rem)">Also from <em>Blackforest Supply</em></h2></div>
+      <div class="chips" data-reveal>
+{{RELATED}}
+      </div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+</body>
+</html>
