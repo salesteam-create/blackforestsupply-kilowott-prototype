@@ -316,6 +316,13 @@
   var roleSel = $('select[name="role"]');
   if (roleParam && roleSel) Array.prototype.forEach.call(roleSel.options, function (o) { if (o.value === roleParam) roleSel.value = roleParam; });
 
+  /* ---------- Selects: show the prompt option as soft placeholder text ---------- */
+  $$('select.input').forEach(function (sel) {
+    function upd() { sel.classList.toggle('is-empty', !sel.value || (sel.value === 'Not sure yet' && !sel.dataset.touched)); }
+    sel.addEventListener('change', function () { sel.dataset.touched = '1'; upd(); });
+    upd();
+  });
+
   /* ---------- Lead forms (category quote forms + contact form) ---------- */
   $$('form[data-lead]').forEach(function (f) {
     var card = f.parentElement, success = $('.lead-success', card);

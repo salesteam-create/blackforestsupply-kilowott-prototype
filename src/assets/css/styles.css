@@ -868,3 +868,17 @@ h1 em,h2 em,h3 em,.serif,.statement-text em{font-style:italic}
 .has-menu:first-child .menu{left:0;transform:translate(0,10px) scale(.98)}
 .has-menu:first-child:hover .menu,.has-menu:first-child.open .menu,.has-menu:first-child:focus-within .menu{transform:translate(0,0) scale(1)}
 .hero h1{margin-bottom:34px}
+
+/* Form fields: glass-like inputs, soft placeholder text, solid typed text */
+.form-card{background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(238,245,240,.92));border:1px solid rgba(255,255,255,.8)}
+.input{background:rgba(255,255,255,.55);border:1px solid rgba(15,34,28,.1);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(10,24,20,.04);color:var(--text);font-weight:500}
+.input:hover{border-color:rgba(47,106,82,.28);background:rgba(255,255,255,.7)}
+.input:focus{background:rgba(255,255,255,.92);border-color:var(--moss);box-shadow:0 0 0 4px rgba(47,106,82,.12)}
+.input::placeholder{color:rgba(81,98,91,.45);font-weight:400;opacity:1}
+select.input.is-empty{color:rgba(81,98,91,.5);font-weight:400}
+select.input option{color:var(--text)}
+.field label,.field .label{color:var(--text)}
+.opt span{background:rgba(255,255,255,.55);border-color:rgba(15,34,28,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.drop{background:rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.field{align-content:start}
+select.input{height:54px}
