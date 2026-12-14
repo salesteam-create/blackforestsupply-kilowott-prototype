@@ -882,3 +882,29 @@ select.input option{color:var(--text)}
 .drop{background:rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .field{align-content:start}
 select.input{height:54px}
+
+/* ===== Google Sans everywhere ===== */
+:root{--display:"Google Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--sans:"Google Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:"Google Sans",system-ui,sans-serif}
+body,button,input,select,textarea{font-family:var(--sans)}
+h1,h2,h3,h4{letter-spacing:-.02em}
+h1 em,h2 em,h3 em,.serif,.statement-text em{font-family:var(--display);font-style:italic}
+
+/* ===== Brand line (replaces scrolling marquee) ===== */
+.brandline{background:var(--paper);border-top:1px solid rgba(10,24,20,.08);border-bottom:1px solid rgba(10,24,20,.08)}
+.brandline-in{display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,4vw,56px);padding-block:clamp(26px,3.4vw,40px)}
+.brandline-label{margin:0;font:500 .72rem/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--moss);white-space:nowrap}
+.brandline-list{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex:1;justify-content:center}
+.brandline-list li{font:400 clamp(1.05rem,1.6vw,1.35rem)/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:rgba(10,24,20,.62);padding:0 clamp(16px,2.6vw,40px);border-left:1px solid rgba(10,24,20,.14);transition:color .6s ease}
+.brandline-list li:first-child{border-left:0}
+.brandline-list li:hover{color:var(--ink)}
+.brandline-more{font:400 .88rem/1.4 var(--sans);font-style:italic;color:rgba(10,24,20,.55);text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;transition:color .4s,border-color .4s}
+.brandline-more:hover{color:var(--ink);border-color:currentColor}
+@media (max-width:900px){
+  .brandline-in{flex-direction:column;gap:18px;text-align:center}
+  .brandline-list{display:grid;grid-template-columns:1fr 1fr;row-gap:16px;width:100%}
+  .brandline-list li{border-left:0;padding:0 8px}
+  .brandline-list li:nth-child(even){border-left:1px solid rgba(10,24,20,.14)}
+}
+.brandline-list li{white-space:nowrap;flex:0 0 auto;line-height:1.2}
+@media (max-width:1100px) and (min-width:901px){.brandline-more{display:none}}
+@media (max-width:900px){.brandline-list li{letter-spacing:.1em;font-size:1rem}}
